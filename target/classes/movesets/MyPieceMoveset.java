@@ -9,14 +9,13 @@ public class MyPieceMoveset {
     }
 
     /**
-    * Gets all possible moves for this rook.
+    * Gets all possible moves for MyPiece.
     * Includes all horizontal left, vertical up, and diagonalup/left moves.
     * private helper functions are the same as the respective functions in HorizontalMoveset, DiagonalMoveset, and VerticalMoveset
     * 
     * @param piece The piece state to determine possible moves
     * @return A list of squares MyPiece can move to
     */
-
     public ArrayList<Square> getPossibleMoves(Piece piece) {
         ArrayList<Square> moves = new ArrayList();
         
@@ -31,6 +30,7 @@ public class MyPieceMoveset {
         return moves;
     }
     
+    //copy and pasted from DiagnoalMoveset; only the up and left diagonal set of moves
     private ArrayList<Square> getUpLeftMoves(Piece piece) {
       ArrayList<Square> moves = new ArrayList();
       Square square = this.board.getSquare(piece);
@@ -54,6 +54,7 @@ public class MyPieceMoveset {
       return moves;
     }
 
+    //copy and pasted from HorizontalMoveset; only the moving left set of moves
     private ArrayList<Square> HorizontallyLeft(Square square, Board board) {
       ArrayList<Square> moves = new ArrayList();
       int limit = Math.max(square.getFile() - this.maxSquares, 0);
@@ -73,6 +74,7 @@ public class MyPieceMoveset {
       return moves;
     }
 
+    //copy and pasted from VerticalMoveset; only the up set of moves
     private ArrayList<Square> VerticallyUp(Square square, Board board) {
       ArrayList<Square> moves = new ArrayList();
       int limit = Math.min(square.getRank() + this.maxSquares, board.getSize() - 1);

@@ -14,15 +14,16 @@ public class MyPiece extends Piece{
       super(color);
    }
 
+    //returns value of 21 becaue 21 is my favorite number and is not the value of any other piece.
     @Override
     public int getValue() {
         return 21;
     };
 
     /**
-    * Gets all possible moves for this rook.
-    * Includes all horizontal left, vertical up, and diagonalup/left moves.
-    * refer to MyPieceMoveset for more information
+    * Gets all possible moves for MyPiece.
+    * Includes all horizontal left, vertical up, and diagonalup/left moves in Queen-Style movement (can move as far as it wants to in the up, left, or up-left diagnoal directions)
+    * refer to MyPieceMoveset for more information on the specific movements and functions
     * 
     * @param board The board state to determine possible moves
     * @return A list of squares MyPiece can move to

@@ -12,6 +12,8 @@ public class MyBoardFactory {
 
     public MyBoardFactory() {}
 
+    //standard size board
+    //uses helper methods to add peices
     public static Board create() {
         Board board = new Board(8, 8);
         addPieces(Color.WHITE, 0, board);
@@ -22,6 +24,7 @@ public class MyBoardFactory {
         return board;
     }
 
+    //copied and pasted from ConventionalBoard class
     private static void addPawns(Color color, int rank, Board board) {
         for(int file = 0; file < 8; ++file) {
             board.getSquare(rank, file).setPiece(new Pawn(color));
@@ -29,10 +32,18 @@ public class MyBoardFactory {
     }
 
     private static void addPieces(Color color, int rank, Board board) {
-        board.getSquare(rank, 0).setPiece(new Rook(color));
-        
         //adds MyPiece! --instead of the right hand rook, it's a MyPiece
-        board.getSquare(rank, 7).setPiece(new MyPiece(color));
+        //since it only moves up, left, and up-left, it needs to be on the right side for both the white and black player
+        //use if statements to check the player/side of the board we are adding it to
+        //add Rook and MyPiece at the same time since MyPiece replaces the right rook
+        if(rank == 1) {
+            board.getSquare(rank, 0).setPiece(new Rook(color));
+            board.getSquare(rank, 7).setPiece(new MyPiece(color));
+        }
+        else if(rank == 6) {
+            board.getSquare(rank, 7).setPiece(new Rook(color));
+            board.getSquare(rank, 0).setPiece(new MyPiece(color));
+        }
 
         //adds other pieces
         board.getSquare(rank, 1).setPiece(new Knight(color));
