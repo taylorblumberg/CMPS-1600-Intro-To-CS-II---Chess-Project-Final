@@ -1,9 +1,15 @@
 package movesets;
 
-public class MyPieceMoveset {
+import java.util.ArrayList;
+
+import pieces.Piece;
+import state.Board;
+import state.Square;
+
+public class MyPieceMovesetWHITE extends Moveset{
     int maxSquares;
 
-    public MyPieceMoveset(Board board, int maxSquares) {
+    public MyPieceMovesetWHITE(Board board, int maxSquares) {
         super(board);
         this.maxSquares = maxSquares;
     }

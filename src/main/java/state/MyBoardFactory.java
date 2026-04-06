@@ -36,11 +36,11 @@ public class MyBoardFactory {
         //since it only moves up, left, and up-left, it needs to be on the right side for both the white and black player
         //use if statements to check the player/side of the board we are adding it to
         //add Rook and MyPiece at the same time since MyPiece replaces the right rook
-        if(rank == 1) {
+        if(color.equals(color.WHITE)) {
             board.getSquare(rank, 0).setPiece(new Rook(color));
             board.getSquare(rank, 7).setPiece(new MyPiece(color));
         }
-        else if(rank == 6) {
+        else if(color.equals(color.BLACK)) {
             board.getSquare(rank, 7).setPiece(new Rook(color));
             board.getSquare(rank, 0).setPiece(new MyPiece(color));
         }

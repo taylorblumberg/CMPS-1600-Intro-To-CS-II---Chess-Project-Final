@@ -1,9 +1,8 @@
 package pieces;
 
 import java.util.ArrayList;
-import movesets.DiagonalMoveset;
-import movesets.HorizontalMoveset;
-import movesets.VerticalMoveset;
+import movesets.MyPieceMovesetBLACK;
+import movesets.MyPieceMovesetWHITE;
 import state.Board;
 import state.Square;
 import util.Color;
@@ -34,7 +33,13 @@ public class MyPiece extends Piece{
         // MyPiece can only move forward and left. It can move vertically up, horizontally left, or diagnonally left
         // it cannot move backwards. Once it reaches the top left corner of the board, it is "stuck" and cannot move anymore 
         ArrayList<Square> moves = new ArrayList<>();
-        moves.addAll(new MyPieceMoveset(board, board.getSize()).getPossibleMoves(this));
+        if (this.color.equals(color.WHITE)) {
+            moves.addAll(new MyPieceMovesetWHITE(board, board.getSize()).getPossibleMoves(this));
+        }
+        else {
+            moves.addAll(new MyPieceMovesetBLACK(board, board.getSize()).getPossibleMoves(this));
+        }
+        
 
         return moves;
     };
@@ -43,5 +48,15 @@ public class MyPiece extends Piece{
     public Piece copy() {
         return new MyPiece(this.color);
     };
+
+    /**
+     * Returns the string representation of this rook.
+     * 
+     * @return "M" for white myPiece, "m" for black myPiece
+     */
+    @Override
+    public String toString() {
+        return color == Color.WHITE ? "M" : "m";
+    }
 }
 
