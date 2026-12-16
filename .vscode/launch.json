@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "GUIMain",
+      "request": "launch",
+      "mainClass": "core.GUIMain",
+      "projectName": "com.example-CMPS1600"
+    },
+    {
+      "type": "java",
       "name": "MyGUI",
       "request": "launch",
       "mainClass": "ui.MyGUI",
